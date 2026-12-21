@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat system kernel examples</title>
+<style>
+:root{color-scheme:dark;--bg:#2a1416;--panel:#371b1d;--line:#5a3030;--ink:#f6eadb;--mute:#cdb5a0;--sand:#d9a35b;--acc:#2fc4a7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:48px max(4vw,16px)}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Georgia,serif;margin:0 0 10px}
+p{color:var(--mute);margin:0 0 32px;max-width:62ch}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+ol>li>a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;background:var(--panel);border:2px solid var(--line);color:inherit;text-decoration:none}
+ol>li>a:hover,ol>li>a:focus-visible{border-color:var(--sand);outline:none}
+.label{font-size:14px;color:var(--acc)}
+b{font:700 24px/1.2 Georgia,serif;color:var(--sand)}
+ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
+ul li{font-size:14px;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--mute)}
+em{font-style:normal;font-size:15px;color:var(--acc);margin-top:4px}
+footer{margin-top:40px;font-size:15px;color:var(--mute)}
+a{color:var(--sand)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Combat system kernel</h1>
+  <p>Small games built on a modular, data-driven RPG combat kernel. Each one tests a different part of the system.</p>
+  <ol>
+      <li>
+        <a href="./gauntlet/">
+          <span class="label">MVP 1</span>
+          <b>The Gauntlet</b>
+          <span>Auto-battler: a hero fights ten waves and picks one upgrade between each. Every stat opens into the modifiers behind it.</span>
+          <ul><li>Stat stack and breakdowns</li><li>Damage pipeline</li><li>Triggers and reactions</li><li>Timed buffs and stacking</li><li>Inserted pipeline phase</li><li>Before-death hook</li><li>Seeded replay</li></ul>
+          <em>Play at /gauntlet</em>
+        </a>
+      </li>
+      <li>
+        <a href="./buff-juggler/">
+          <span class="label">MVP 2</span>
+          <b>Buff Juggler</b>
+          <span>Puzzle duel against a clockwork boss with a known pattern. You have almost no damage: time buffs and debuffs to win.</span>
+          <ul><li>Event-counted durations</li><li>Refresh, stack and independent stacking</li><li>Pipeline interceptor</li><li>Resource costs</li><li>Ruleset extension</li><li>Player input as a policy</li><li>Solver over serialized state</li></ul>
+          <em>Play at /buff-juggler</em>
+        </a>
+      </li>
+  </ol>
+  <footer>Built automatically from the main branch.</footer>
+</main>
+</body>
+</html>
