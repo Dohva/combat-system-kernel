@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gauntlet</title>
+<meta name="claude:search" content="A small auto-battler: a lone hero fights ten waves of goblins, wolves, orcs and a troll in a dusk-lit arena, choosing one upgrade between waves. Fights animate from a combat event log, and every stat opens into a breakdown of the modifiers behind it. A roguelite gauntlet built as a proof of concept for a modular, data-driven RPG combat system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>The Gauntlet</h1>
+    <p><span id="status">Wave 1 of 10</span> · seed <span id="seed"></span></p>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+  <div class="ctl">
+    <div class="speed" role="group" aria-label="Fight speed">
+      <button data-speed="1" id="sp1">1×</button><button data-speed="2" id="sp2">2×</button><button data-speed="4" id="sp4">4×</button>
+    </div>
+    <button id="skip" hidden>Skip fight</button>
+    <button id="new">New run</button>
+  </div>
+</header>
+
+<section id="arena" aria-label="Arena">
+  <svg class="wall" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b76a45"/><stop offset="1" stop-color="#7d3f2c"/></linearGradient>
+      <linearGradient id="arch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1012"/><stop offset="1" stop-color="#4a1d1f"/></linearGradient>
+    </defs>
+    <rect y="90" width="1200" height="210" fill="url(#stone)"/>
+    <rect y="90" width="1200" height="14" fill="#d48a5c"/>
+    <g fill="url(#arch)">
+      <path d="M40 300 v-120 a50 50 0 0 1 100 0 v120z"/><path d="M200 300 v-120 a50 50 0 0 1 100 0 v120z"/>
+      <path d="M360 300 v-120 a50 50 0 0 1 100 0 v120z"/><path d="M520 300 v-120 a50 50 0 0 1 100 0 v120z"/>
+      <path d="M680 300 v-120 a50 50 0 0 1 100 0 v120z"/><path d="M840 300 v-120 a50 50 0 0 1 100 0 v120z"/>
+      <path d="M1000 300 v-120 a50 50 0 0 1 100 0 v120z"/>
+    </g>
+    <g fill="#c4453d"><path d="M168 104 h16 v70 l-8-8 l-8 8z"/><path d="M488 104 h16 v70 l-8-8 l-8 8z"/><path d="M808 104 h16 v70 l-8-8 l-8 8z"/><path d="M1128 104 h16 v70 l-8-8 l-8 8z"/></g>
+    <g fill="#2fc4a7"><path d="M328 104 h16 v54 l-8-8 l-8 8z"/><path d="M648 104 h16 v54 l-8-8 l-8 8z"/><path d="M968 104 h16 v54 l-8-8 l-8 8z"/></g>
+  </svg>
+  <div class="floor"></div>
+  <div id="heroSide" class="side"></div>
+  <div class="vs" aria-hidden="true">vs</div>
+  <div id="foeSide" class="side"></div>
+  <div id="banner" hidden></div>
+  <div id="overlay" hidden></div>
+</section>
+
+<section class="panels">
+  <div id="sheet" class="panel"></div>
+  <div class="panel">
+    <h2>Event log</h2>
+    <p class="hint">Newest first. The UI only animates what the combat kernel returns.</p>
+    <ol id="log"></ol>
+  </div>
+</section>
+
+<footer>
+  <p>Auto-battle proof of concept for the modular combat design. Tap any fighter to inspect it. A run is its seed plus your picks, so it resumes after a reload.</p>
+</footer>
+<script type="module" src="js/game/main.js"></script>
+</body>
+</html>
