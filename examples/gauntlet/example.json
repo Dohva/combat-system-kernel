@@ -1,0 +1,6 @@
+{
+  "title": "The Gauntlet",
+  "label": "MVP 1",
+  "summary": "Auto-battler: a hero fights ten waves and picks one upgrade between each. Every stat opens into the modifiers behind it.",
+  "exercises": ["Stat stack and breakdowns", "Damage pipeline", "Triggers and reactions", "Timed buffs and stacking", "Inserted pipeline phase", "Before-death hook", "Seeded replay"]
+}

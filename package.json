@@ -10,12 +10,16 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "rm -rf dist && tsc -p .",
     "typecheck": "npm run build && tsc -p examples/gauntlet --noEmit",
     "test": "vitest run",
-    "gauntlet:build": "npm run build && rm -rf examples/gauntlet/site && tsc -p examples/gauntlet && cp -r examples/gauntlet/public/. examples/gauntlet/site/ && cp -r dist examples/gauntlet/site/lib",
+    "pages": "node scripts/examples.mjs pages",
+    "pages:serve": "npm run pages && python3 -m http.server 8080 -d pages-dist",
+    "gauntlet:build": "node scripts/examples.mjs build gauntlet",
     "gauntlet:lint": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/lint.js",
     "gauntlet:sim": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/sim.js",
     "gauntlet:serve": "npm run gauntlet:build && python3 -m http.server 8080 -d examples/gauntlet/site"

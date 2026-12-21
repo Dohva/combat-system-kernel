@@ -51,3 +51,15 @@ npm run typecheck    # library, then each example against the built declarations
 ```
 
 Each example adds its own commands, such as `npm run gauntlet:serve`. See its README.
+
+## GitHub Pages
+
+The `pages` branch is generated, never edited. On every push to `main`, the [Build pages branch](.github/workflows/pages.yml) workflow runs the tests, runs `npm run pages`, and replaces `pages` with one fresh commit holding:
+
+```
+index.html       landing page linking every example
+gauntlet/        a clean build of examples/gauntlet
+<name>/          one folder per example
+```
+
+To add an example to the site, give it an `example.json` (title, label, summary, exercises), a `tsconfig.json` and a `public/` folder. `npm run pages:serve` previews the whole site locally.
