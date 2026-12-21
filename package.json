@@ -1,13 +1,24 @@
 {
-  "name": "gauntlet",
+  "name": "@combat/kernel",
+  "version": "0.1.0",
   "private": true,
+  "description": "A modular, data-driven RPG combat kernel: commands in, events out.",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
   "scripts": {
-    "build": "rm -rf site && tsc -p . && cp -r public/. site/",
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "npm run build && tsc -p examples/gauntlet --noEmit",
     "test": "vitest run",
-    "lint:content": "npm run build && node site/js/tools/lint.js",
-    "sim": "npm run build && node site/js/tools/sim.js",
-    "serve": "npm run build && python3 -m http.server 8080 -d site"
+    "gauntlet:build": "npm run build && rm -rf examples/gauntlet/site && tsc -p examples/gauntlet && cp -r examples/gauntlet/public/. examples/gauntlet/site/ && cp -r dist examples/gauntlet/site/lib",
+    "gauntlet:lint": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/lint.js",
+    "gauntlet:sim": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/sim.js",
+    "gauntlet:serve": "npm run gauntlet:build && python3 -m http.server 8080 -d examples/gauntlet/site"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

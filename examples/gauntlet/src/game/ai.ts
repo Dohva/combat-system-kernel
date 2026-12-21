@@ -1,8 +1,7 @@
 // Player, AI and scripted tests are the same thing: f(view) → Command.
 // These policies only read the view: legalActions, validTargets, stats.
 
-import type { Combat } from '../kernel/combat.js';
-import type { Command, Id } from '../kernel/types.js';
+import type { Combat, Command, Id } from '@combat/kernel';
 
 export function simpleAI(c: Combat, actorId: Id): Command | null {
   const me = c.entity(actorId);

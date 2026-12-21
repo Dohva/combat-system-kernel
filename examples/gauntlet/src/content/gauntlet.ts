@@ -1,6 +1,6 @@
 // The Gauntlet's content: pure data. No game rules live here, only tables.
 
-import type { Content, Id } from '../kernel/types.js';
+import type { Content, Id } from '@combat/kernel';
 
 export const content: Content = {
   attachments: {

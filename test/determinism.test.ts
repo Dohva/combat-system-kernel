@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { Combat } from '../src/kernel/combat.js';
-import { simpleAI } from '../src/game/ai.js';
-import { roundRobin } from '../src/modules/turnOrder.js';
+import { roundRobin, type Policy } from '../src/modules/turnOrder.js';
 import { world } from './fixture.js';
+
+// A minimal policy, local to the kernel tests: strike the first living enemy.
+const strikeFirst: Policy = (c, actor) => {
+  const me = c.entity(actor);
+  const t = c.validTargets(me, 'strike')[0];
+  return t ? { kind: 'use', actor, action: 'strike', targets: t } : null;
+};
 
 function duel(seed: number) {
   // Random stats on purpose: misses and crits happen.
   const w = world({ seed, a: { accuracy: 0.8, crit_chance: 0.3 }, b: { accuracy: 0.8, crit_chance: 0.3 } });
   const over = () => !w.A.alive || !w.B.alive;
-  for (const _ of roundRobin(w.c, simpleAI, over));
+  for (const _ of roundRobin(w.c, strikeFirst, over));
   return w;
 }
 

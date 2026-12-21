@@ -2,13 +2,9 @@
 // and the balance simulator both drive it. A run is fully determined by its
 // seed plus the list of picks, which is what the page saves.
 
-import { Combat } from '../kernel/combat.js';
-import { nextRandom } from '../kernel/rng.js';
-import type { Id } from '../kernel/types.js';
+import { Combat, defaultRuleset, nextRandom, roundRobin, withShields } from '@combat/kernel';
+import type { Id, Step } from '@combat/kernel';
 import { content, upgrades, waves, type Upgrade } from '../content/gauntlet.js';
-import { defaultRuleset } from '../ruleset/default.js';
-import { withShields } from '../modules/shield.js';
-import { roundRobin, type Step } from '../modules/turnOrder.js';
 import { simpleAI } from './ai.js';
 
 export const rules = withShields(defaultRuleset());

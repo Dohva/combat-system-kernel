@@ -1,7 +1,7 @@
 // Headless balance runs: npm run sim [-- runs]
 import { playHeadless, WAVES, type Run } from '../game/run.js';
 import { upgrades, type Upgrade } from '../content/gauntlet.js';
-import { nextRandom } from '../kernel/rng.js';
+import { nextRandom } from '@combat/kernel';
 
 const N = Number(process.argv[2] ?? 2000);
 

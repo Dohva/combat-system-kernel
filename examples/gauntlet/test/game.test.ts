@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lintContent } from '../src/kernel/lint.js';
+import { lintContent } from '@combat/kernel';
 import { content, customEvents, upgrades } from '../src/content/gauntlet.js';
 import { playHeadless, replay, rules, Run, WAVES } from '../src/game/run.js';
 

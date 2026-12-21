@@ -1,5 +1,5 @@
 // Run the content linter from the command line: npm run lint:content
-import { lintContent } from '../kernel/lint.js';
+import { lintContent } from '@combat/kernel';
 import { content, customEvents } from '../content/gauntlet.js';
 import { rules } from '../game/run.js';
 

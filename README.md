@@ -2,28 +2,52 @@
 
 A modular, data-driven RPG combat kernel, proven out through small games.
 
-## MVP 1: The Gauntlet
+The kernel is a pure state machine: commands go in, events come out. It knows mechanisms (stats, resources, events, effects, attachments), never content. Swords, fireballs and goblins are data that a game supplies.
 
-MVP 1 for the modular RPG combat system: a hero fights 10 waves and picks one upgrade between waves. Combat is automatic; the picks are the game.
+## Layout
 
-### Layout (dependencies point downward only)
+| Path | What it is |
+| --- | --- |
+| `src/` | The kernel library, published as `@combat/kernel` |
+| `src/kernel/` | Combat state, stat resolver with breakdowns, resources, event bus, triggers and reaction queue, effect interpreter, expression language, seeded RNG, content linter |
+| `src/ruleset/` | The default ruleset: stat and resource tables, the six-phase damage pipeline, `insertPhase` |
+| `src/modules/` | Optional modules: `withShields` (an Absorb phase plus a resource), `roundRobin` turn order |
+| `test/` | Kernel unit tests, run against fixture content of their own |
+| `examples/` | MVP games built only on the public API |
 
-| Folder | Layer | What it holds |
-| --- | --- | --- |
-| `src/kernel` | Kernel | Entities, stat resolver with breakdown, resources, event bus, triggers and reaction queue, effect interpreter, expression language, seeded RNG, content linter |
-| `src/ruleset` | Ruleset | Stat and resource tables, the six-phase damage pipeline, `insertPhase` |
-| `src/modules` | Modules | `shield` (adds an Absorb phase and a resource), `turnOrder` (round-robin) |
-| `src/content` | Content | Attachments, actions, templates, upgrades and waves, as plain data |
-| `src/game` | Game | AI policies `f(view) → Command`, the headless `Run`, the browser UI |
-| `src/tools` | CLI | Content linter and balance simulator |
+Dependencies point one way: examples import `@combat/kernel`; nothing in `src/` imports from `examples/`. The library compiles with `lib: ES2022` and no DOM or Node types, so it can't reach for either.
 
-### Commands
+## Using the kernel
 
-```bash
-npm test               # kernel and game unit tests (Vitest)
-npm run lint:content   # validate every id and expression in the content
-npm run sim -- 2000    # headless balance runs: win rate per pick strategy
-npm run serve          # build to site/ and serve on :8080
+```ts
+import { Combat, defaultRuleset, type Content } from '@combat/kernel';
+
+const content: Content = { attachments: {}, actions: { /* … */ }, templates: { /* … */ } };
+const combat = Combat.create(defaultRuleset(), content, 42); // seed
+
+const hero = combat.addEntity('hero', 0);
+const goblin = combat.addEntity('goblin', 1);
+
+// The only mutator. Everything that happened comes back as events.
+const events = combat.submit({ kind: 'use', actor: hero, action: 'strike', targets: [goblin] });
+
+// Read-only view
+combat.statBreakdown(combat.entity(hero), 'attack'); // value plus the modifiers behind it
+combat.legalActions(combat.entity(hero));
 ```
 
-`npm run build` compiles TypeScript to plain ES modules in `site/js` (no bundler) and copies `public/` beside them. The `site/` folder is what gets published as the artifact.
+## Examples
+
+| Example | What it exercises |
+| --- | --- |
+| [`examples/gauntlet`](examples/gauntlet) | MVP 1. Auto-battler: 10 waves, one upgrade between each. Stat stack, damage pipeline, triggers, timed buffs, an inserted pipeline phase, a before-death hook, headless balance runs |
+
+## Commands
+
+```bash
+npm test             # kernel tests and every example's tests
+npm run build        # compile the library to dist/ (ES modules plus .d.ts)
+npm run typecheck    # library, then each example against the built declarations
+```
+
+Each example adds its own commands, such as `npm run gauntlet:serve`. See its README.

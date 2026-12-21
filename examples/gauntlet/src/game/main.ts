@@ -1,7 +1,7 @@
 // The browser host. It is only an event consumer: it starts waves, animates
 // the event log the kernel returns, and reads stats through the view.
 
-import type { Entity, GameEvent, Id } from '../kernel/types.js';
+import type { Entity, GameEvent, Id } from '@combat/kernel';
 import { content, upgrades } from '../content/gauntlet.js';
 import { replay, Run, WAVES } from './run.js';
 import { sprite } from './sprites.js';
