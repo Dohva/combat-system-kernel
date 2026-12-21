@@ -1,0 +1,6 @@
+{
+  "title": "Buff Juggler",
+  "label": "MVP 2",
+  "summary": "Puzzle duel against a clockwork boss with a known pattern. You have almost no damage: time buffs and debuffs to win.",
+  "exercises": ["Event-counted durations", "Refresh, stack and independent stacking", "Pipeline interceptor", "Resource costs", "Ruleset extension", "Player input as a policy", "Solver over serialized state"]
+}

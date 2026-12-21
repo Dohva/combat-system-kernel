@@ -41,6 +41,7 @@ combat.legalActions(combat.entity(hero));
 | Example | What it exercises |
 | --- | --- |
 | [`examples/gauntlet`](examples/gauntlet) | MVP 1. Auto-battler: 10 waves, one upgrade between each. Stat stack, damage pipeline, triggers, timed buffs, an inserted pipeline phase, a before-death hook, headless balance runs |
+| [`examples/buff-juggler`](examples/buff-juggler) | MVP 2. Puzzle duel against a boss with a known pattern, won by timing buffs and debuffs. Event-counted durations, all three stacking modes, pipeline interceptors, a ruleset extended with new resources, player input as a policy, a solver over serialized state |
 
 ## Commands
 
@@ -50,7 +51,7 @@ npm run build        # compile the library to dist/ (ES modules plus .d.ts)
 npm run typecheck    # library, then each example against the built declarations
 ```
 
-Each example adds its own commands, such as `npm run gauntlet:serve`. See its README.
+Each example adds its own commands, such as `npm run gauntlet:serve` or `npm run buff-juggler:sim`. See its README.
 
 ## GitHub Pages
 

@@ -3,6 +3,7 @@
 //
 //   node scripts/examples.mjs build <name>   build examples/<name>/site
 //   node scripts/examples.mjs pages          build every example into pages-dist/
+//   node scripts/examples.mjs typecheck      type-check every example against the built library
 //
 // An example is any folder in examples/ with an example.json, a tsconfig.json
 // and a public/ folder. Its site is: compiled JS in js/, public/ files at the
@@ -21,8 +22,8 @@ function examples() {
   const dir = join(root, 'examples');
   return readdirSync(dir)
     .filter((d) => existsSync(join(dir, d, 'example.json')))
-    .sort()
-    .map((name) => ({ name, ...JSON.parse(readFileSync(join(dir, name, 'example.json'), 'utf8')) }));
+    .map((name) => ({ name, ...JSON.parse(readFileSync(join(dir, name, 'example.json'), 'utf8')) }))
+    .sort((a, b) => String(a.label ?? '').localeCompare(String(b.label ?? ''), 'en', { numeric: true }) || a.name.localeCompare(b.name));
 }
 
 function buildLibrary() {
@@ -117,7 +118,10 @@ if (cmd === 'build' && name) {
   buildExample(name);
 } else if (cmd === 'pages') {
   pages();
+} else if (cmd === 'typecheck') {
+  buildLibrary();
+  for (const e of examples()) run(`npx tsc -p ${JSON.stringify(join('examples', e.name))} --noEmit`);
 } else {
-  console.error('Usage: node scripts/examples.mjs build <name> | pages');
+  console.error('Usage: node scripts/examples.mjs build <name> | pages | typecheck');
   process.exit(1);
 }

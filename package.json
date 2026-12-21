@@ -15,14 +15,17 @@
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p .",
-    "typecheck": "npm run build && tsc -p examples/gauntlet --noEmit",
+    "typecheck": "node scripts/examples.mjs typecheck",
     "test": "vitest run",
     "pages": "node scripts/examples.mjs pages",
     "pages:serve": "npm run pages && python3 -m http.server 8080 -d pages-dist",
     "gauntlet:build": "node scripts/examples.mjs build gauntlet",
     "gauntlet:lint": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/lint.js",
     "gauntlet:sim": "npm run gauntlet:build && node examples/gauntlet/site/js/tools/sim.js",
-    "gauntlet:serve": "npm run gauntlet:build && python3 -m http.server 8080 -d examples/gauntlet/site"
+    "gauntlet:serve": "npm run gauntlet:build && python3 -m http.server 8080 -d examples/gauntlet/site",
+    "buff-juggler:build": "node scripts/examples.mjs build buff-juggler",
+    "buff-juggler:sim": "npm run buff-juggler:build && node examples/buff-juggler/site/js/tools/sim.js",
+    "buff-juggler:serve": "npm run buff-juggler:build && python3 -m http.server 8080 -d examples/buff-juggler/site"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
